@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Galáctica — Universo a tu alcance</title>
+  <link rel="stylesheet" href="Catalogo.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>🪐 Tienda Galáctica</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="Catalogo.html">Catálogo</a></li>
+        <li><a href="Categorias.html">Categorías</a></li>
+        <li><a href="Acerca.html">Acerca</a></li>
+      </ul>
+    </nav>
+    <!-- ✅ Se agregó id para que el JS reconozca el botón -->
+    <button id="btn-open-carrito" class="btn-carrito">🛒 (<span id="carrito-count">0</span>)</button>
+  </header>
+
+
+  <section class="section">
+    <h2>Productos</h2>
+    <div class="grid">
+      <article class="card">
+        <img src="61cJCU5rXFL._AC_SL1500_.jpg" width="200" alt="">
+        <div class="card-body">
+          <h3>Filtros1</h3>
+          <p>3 filtros ND reducen la transmisión de luz en diferentes fases lunares. 13% de transmisión de luz para
+            ND0.9, 25% para ND0.6 y 50% para ND0.3.</p>
+          <span class="precio">₡59,000</span>
+          <button>Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="jummmmmmmmmmmmmmmmmmmmm - copia.webp" width="50" alt="">
+        <div class="card-body">
+          <h3>Mapa de las Constelaciones</h3>
+          <p>Póster minimalista con las 88 constelaciones oficiales, impreso en papel mate premium.</p>
+          <span class="precio">₡12,500</span>
+          <button>Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="lampara.webp" width="50" alt="">
+        <div class="card-body">
+          <h3>Lámpara Galaxia 3D</h3>
+          <p>Iluminación ambiental con cambio de color y textura realista de galaxia espiral.</p>
+          <span class="precio">₡24,900</span>
+          <button>Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="libro2.jpg" width="50" alt="HOLA.jpg">
+        <div class="card-body">
+          <h3>Libro del universo</h3>
+          <p>Explora galaxias, estrellas y misterios cósmicos con ilustraciones impresionantes.</p>
+          <span class="precio">₡18,950</span>
+          <button>Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="taza.jpg" width="50" alt="">
+        <div class="card-body">
+          <h3>Taza Astronauta</h3>
+          <p>Diseño galáctico, calidad premium, duradera, elegante y fuera de este mundo.</p>
+          <span class="precio">₡7,500</span>
+          <button>Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="C:\Users\Estudiante\Desktop\isa proyecto nuevo}\img\camisa.png" width="50" alt="">
+        <div class="card-body">
+          <h3>Camisa de constelaciones</h3>
+          <p>Comodidad, diseño único y un toque de universo en cada detalle.</p>
+          <span class="precio">₡13,500</span>
+          <button>Agregar al carrito</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ✅ PANEL DEL CARRITO (añadido) -->
+  <aside id="carrito" aria-hidden="true" style="
+  position: fixed;
+  top: 0; right: 0;
+  width: 320px;
+  height: 100vh;
+  background: rgba(10,15,30,0.95);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 1.5rem;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 200;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+">
+    <h3>🛍️ Tu carrito</h3>
+    <ul id="carrito-lista" style="flex:1; overflow-y:auto; list-style:none; padding:0; margin:0;"></ul>
+    <p id="carrito-total">Total: ₡0</p>
+    <div class="carrito-botones" style="display:flex; flex-direction:column; gap:0.5rem;">
+      <button id="btn-vaciar">Vaciar carrito</button>
+      <button id="btn-checkout">Comprar</button>
+      <button id="btn-close-carrito">Cerrar</button>
+    </div>
+  </aside>
+
+  <footer>
+    <p>© 2025 Tienda Galáctica — Proyecto académico</p>
+  </footer>
+
+  <script>
+    let count = 0;
+    document.querySelectorAll(".card button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        count++;
+        document.getElementById("carrito-count").textContent = count;
+      });
+    });
+  </script>
+
+  <script src="Catalogo.js"></script>
+</body>
+
+</html>

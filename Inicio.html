@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda de Telescopios y Monoculares</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header Fijo -->
+<header class="site-header">
+  <h1>
+    <img src="ruta/logo.png" class="header-logo" alt="Logo">
+    Mi Tienda
+  </h1>
+  <nav>
+    <ul class="nav">
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Telescopios</a></li>
+      <li><a href="#">Monoculares</a></li>
+    </ul>
+  </nav>
+  <button id="btn-carrito">Carrito <span id="carrito-contador">0</span></button>
+</header>
+
+<!-- Main -->
+<main>
+  <section class="productos">
+    <h2>Telescopios y Monoculares</h2>
+    <div class="productos-grid">
+      <!-- Producto 1 -->
+      <article class="producto" data-nombre="Telescopio 60mm Refractor" data-precio="120">
+        <img src="ruta/imagen1.jpg" alt="Telescopio 60mm">
+        <h3>Telescopio 60mm Refractor</h3>
+        <p>$120</p>
+        <button class="btn-anadir">Añadir al Carrito</button>
+      </article>
+
+      <!-- Producto 2 -->
+      <article class="producto" data-nombre="Monocular 10-30x21mm" data-precio="45">
+        <img src="ruta/imagen2.jpg" alt="Monocular 10-30x21mm">
+        <h3>Monocular 10-30x21mm</h3>
+        <p>$45</p>
+        <button class="btn-anadir">Añadir al Carrito</button>
+      </article>
+
+      <!-- Producto 3 -->
+      <article class="producto" data-nombre="Kit Celestron" data-precio="200">
+        <img src="ruta/imagen3.jpg" alt="Kit Celestron">
+        <h3>Kit Celestron</h3>
+        <p>$200</p>
+        <button class="btn-anadir">Añadir al Carrito</button>
+      </article>
+
+      <!-- Producto 4 -->
+      <article class="producto" data-nombre="Binocular 8x42" data-precio="80">
+        <img src="ruta/imagen4.jpg" alt="Binocular 8x42">
+        <h3>Binocular 8x42</h3>
+        <p>$80</p>
+        <button class="btn-anadir">Añadir al Carrito</button>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- Panel del Carrito -->
+<div id="carrito-panel" hidden>
+  <h2>Carrito de Compras</h2>
+  <ul id="carrito-lista"></ul>
+  <button id="btn-vaciar">Vaciar Carrito</button>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 Mi Tienda | Todos los derechos reservados</p>
+</footer>
+
+<script src="carrito.js"></script>
+</body>
+</html>

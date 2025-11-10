@@ -1,0 +1,322 @@
+/* Variables CSS para Paleta de Colores (Adaptado a AstroKits) */
+:root {
+    /* Colores primarios y acento */
+    --color-primario: #1E88E5;
+    --color-acento: #FFD700;
+    --color-fondo: #1A1A2E;
+    --color-texto-oscuro: #333333;
+    --color-texto-claro: #E0E0E0;
+
+    /* Tipografía */
+    --font-titulo: 'Poppins', sans-serif;
+    --font-texto: 'Inter', sans-serif;
+
+    /* Variables de Sombra/Transiciones */
+    --sombra-card: 0 4px 12px rgba(255, 255, 255, 0.05);
+    --sombra-foco: 0 0 0 3px rgba(30, 136, 229, 0.7);
+    --transicion-rapida: 0.3s ease;
+}
+
+/* Reset Básico */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilos de cuerpo y tipografía */
+body {
+    font-family: var(--font-texto);
+    line-height: 1.6;
+    color: var(--color-texto-claro);
+    background-color: var(--color-fondo);
+    padding-top: 80px;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-titulo);
+    margin-bottom: 0.75em;
+    color: var(--color-primario);
+}
+
+/* Enlaces y Botones */
+a {
+    color: var(--color-acento);
+    text-decoration: none;
+    transition: color var(--transicion-rapida);
+}
+
+a:hover {
+    color: var(--color-primario);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 0.75em 1.5em;
+    border-radius: 8px;
+    background-color: var(--color-primario);
+    color: var(--color-texto-claro);
+    font-weight: 600;
+    transition: background-color var(--transicion-rapida), transform var(--transicion-rapida);
+}
+
+button:hover {
+    background-color: #1565C0;
+    transform: translateY(-2px);
+}
+
+/* Accesibilidad y Foco */
+:focus-visible {
+    outline: none;
+    box-shadow: var(--sombra-foco);
+    border-radius: 4px;
+}
+
+/* --- Layout General --- */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: #FFFFFF;
+    box-shadow: var(--sombra-card);
+    z-index: 1000;
+    color: var(--color-texto-oscuro);
+}
+
+.site-header h1,
+.site-header a {
+    color: var(--color-texto-oscuro);
+}
+
+.site-header a:hover {
+    color: var(--color-primario);
+}
+
+/* --- Título H1 y Logo --- */
+.site-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0;
+    color: var(--color-texto-oscuro);
+    font-size: 1.8em;
+}
+
+.header-logo {
+    height: 50px; /* Logo más grande */
+    width: auto;
+    margin-right: 5px;
+    transition: height 0.3s ease;
+}
+
+/* --- Main --- */
+main {
+    padding: 2rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    margin-bottom: 3rem;
+    padding-top: 1rem;
+}
+
+/* --- Navegación --- */
+.nav {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav a {
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 0.5rem 0;
+}
+
+/* --- Carrito de Compras (Botón e Icono) --- */
+#btn-carrito {
+    background-color: var(--color-primario);
+    color: var(--color-texto-claro);
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+}
+
+#btn-carrito:hover {
+    background-color: #1565C0;
+    transform: none;
+}
+
+#carrito-contador {
+    font-weight: bold;
+    margin-left: 0.25rem;
+}
+
+/* --- Carrito de Compras (Panel Lateral/Modal) --- */
+#carrito-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 100%;
+    background-color: #FFFFFF;
+    color: var(--color-texto-oscuro);
+    box-shadow: -4px 0 10px rgba(0, 0, 0, 0.5);
+    padding: 1.5rem;
+    z-index: 999;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform var(--transicion-rapida), visibility var(--transicion-rapida);
+}
+
+#carrito-panel h2 {
+    color: var(--color-texto-oscuro);
+}
+
+#carrito-panel:not([hidden]) {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+#carrito-lista {
+    list-style: none;
+    margin: 1rem 0;
+    padding: 0;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+#carrito-lista li {
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed #DDD;
+}
+
+#carrito-panel button {
+    width: 100%;
+    margin-top: 0.5rem;
+    color: var(--color-texto-claro);
+}
+
+#btn-vaciar {
+    background-color: #D32F2F;
+}
+
+#btn-vaciar:hover {
+    background-color: #B71C1C;
+}
+
+/* --- Controles de Lista (Filtro y Orden) --- */
+.controles-lista {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+#filtro,
+#orden {
+    padding: 0.75em;
+    border: 1px solid #555;
+    border-radius: 8px;
+    font-family: var(--font-texto);
+    background-color: #2E2E44;
+    color: var(--color-texto-claro);
+}
+
+#filtro::placeholder {
+    color: #999;
+}
+
+/* --- Lista de Productos --- */
+.lista {
+    list-style: none;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.item {
+    background-color: #2E2E44;
+    color: var(--color-texto-claro);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: var(--sombra-card);
+    transition: transform var(--transicion-rapida);
+    border: 1px solid #444;
+}
+
+.item h3 {
+    color: var(--color-acento);
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(30, 136, 229, 0.3);
+}
+
+.item button {
+    display: block;
+    margin-top: 1rem;
+    background-color: var(--color-primario);
+}
+
+/* --- Árbol de Categorías --- */
+.tree {
+    list-style: none;
+    padding-left: 1.5rem;
+    font-size: 1.1em;
+}
+
+.tree > li {
+    padding: 0.5rem 0;
+    cursor: pointer;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-top: 1px solid #444;
+    color: #999;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+        height: auto;
+    }
+
+    .nav {
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #btn-carrito {
+        margin-top: 0.5rem;
+        align-self: flex-end;
+    }
+
+    .controles-lista {
+        flex-direction: column;
+    }
+
+    #carrito-panel {
+        width: 100%;
+        box-shadow: none;
+    }
+
+    .header-logo {
+        height: 40px; /* Logo más pequeño en móviles */
+    }
+}

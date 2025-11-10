@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Galáctica — Universo a tu alcance</title>
+  <link rel="stylesheet" href="Catalogo.css">
+
+</head>
+
+<body>
+
+  <header>
+    <h1>🪐 Tienda Galáctica</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Catálogo</a></li>
+        <li><a href="#">Categorías</a></li>
+        <li><a href="#">Acerca</a></li>
+      </ul>
+    </nav>
+    <button class="btn-carrito">🛒 (<span id="count">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Explora el Universo desde tu Hogar</h2>
+      <p>Descubre telescopios, lámparas, pósters y más. Conecta con las estrellas sin salir de casa.</p>
+      <a href="Catalogo.html" class="btn-hero">🚀 Ver Catálogo</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Productos Destacados</h2>
+    <div class="grid">
+      <article class="card">
+        <img src="HOLA.jpg" width="200" alt="HOLA.jpg">
+        <div class="card-body">
+          <h3>Telescopio Orbital X-1</h3>
+          <p>Alta precisión, visión profunda y diseño compacto para tus noches estelares.</p>
+          <span class="precio">₡59,000</span>
+          <button>Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="1852_constelaciones-1.jpg" width="50" alt="">
+        <div class="card-body">
+          <h3>Mapa de las Constelaciones</h3>
+          <p>Póster minimalista con las 88 constelaciones oficiales, impreso en papel mate premium.</p>
+          <span class="precio">₡12,500</span>
+          <button>Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="lampara.webp" width="50" alt="">
+        <div class="card-body">
+          <h3>Lámpara Galaxia 3D</h3>
+          <p>Iluminación ambiental con cambio de color y textura realista de galaxia espiral.</p>
+          <span class="precio">₡24,900</span>
+          <button>Agregar al carrito</button>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Acerca de nosotros</h2>
+    <p>Tienda Galáctica es un proyecto creado para quienes sienten fascinación por el universo y todo lo que lo rodea.
+      Nuestro propósito es ofrecer una experiencia diferente, donde la curiosidad y el asombro se combinan con productos
+      únicos inspirados en la inmensidad del cosmos.
+
+      En este espacio encontrarás artículos pensados para los amantes de la astronomía, la exploración y la belleza de
+      lo desconocido. Cada pieza refleja una parte del universo: desde telescopios y lámparas con diseño espacial, hasta
+      elementos decorativos que despiertan la imaginación.
+
+      Más que una tienda, somos una ventana hacia lo infinito.
+      Queremos que cada visitante descubra algo que lo conecte con las estrellas y que, al hacerlo, recuerde que el
+      universo también brilla dentro de cada uno de nosotros.</p>
+    <br>
+    <section class="frase">
+      <blockquote>“Donde la curiosidad se encuentra con las estrellas.” </blockquote>
+    </section>
+
+    <footer>
+      <p>© 2025 Tienda Galáctica — Proyecto académico</p>
+    </footer>
+
+    <script>
+      let count = 0;
+      document.querySelectorAll(".card button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          count++;
+          document.getElementById("count").textContent = count;
+        });
+      });
+    </script>
+
+</body>
+
+</html>

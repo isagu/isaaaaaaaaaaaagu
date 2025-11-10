@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Galáctica — Universo a tu alcance</title>
+  <link rel="stylesheet" href="Acerca.css">
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>🪐 Tienda Galáctica</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="Catalogo.html">Catálogo</a></li>
+        <li><a href="Categorias.html">Categorías</a></li>
+        <li><a href="Acerca.html">Acerca</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO / ACERCA DE ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Acerca de Tienda Galáctica</h2>
+      <p>
+        Tienda Galáctica nació con la idea de acercar el universo a todos los exploradores curiosos del cosmos. Somos un espacio digital creado para quienes sienten fascinación por las estrellas, la ciencia, la astronomía y los misterios infinitos del espacio exterior.
+      </p>
+      <p>
+        Nuestro propósito es convertir la admiración por el cosmos en experiencias reales, ofreciendo productos que inspiran la curiosidad, la creatividad y el asombro. Creemos que cada persona lleva dentro un espíritu explorador, y queremos brindar las herramientas y objetos que lo conecten con ese universo interior y exterior.
+      </p>
+      <p>
+        Desde telescopios de alta precisión que te permiten observar los anillos de Saturno, hasta mapas estelares personalizados, lámparas galácticas, decoraciones cósmicas y gadgets inspirados en la ciencia espacial, cada artículo en nuestra tienda ha sido cuidadosamente seleccionado para garantizar calidad, funcionalidad y un diseño que despierte la imaginación.
+      </p>
+      <p>
+        En Tienda Galáctica trabajamos con marcas y fabricantes que comparten nuestra visión: unir la tecnología moderna con la pasión por descubrir. Cada producto cuenta una historia, un pedazo del universo transformado en una experiencia tangible que puedes tener en tus manos.
+      </p>
+      <p>
+        Además, creemos en el poder educativo del espacio. Por eso, parte de nuestra misión es fomentar el aprendizaje y la exploración astronómica, acercando herramientas tanto a aficionados como a principiantes que deseen dar sus primeros pasos entre las estrellas.
+      </p>
+      <p>
+        Mirar al cielo siempre ha sido símbolo de inspiración, esperanza y descubrimiento. Cada noche nos recuerda lo pequeños que somos y, al mismo tiempo, lo infinitas que son nuestras posibilidades.
+        En Tienda Galáctica, queremos que cada mirada al firmamento sea una invitación a soñar, aprender y seguir explorando.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO GALÁCTICO ===== -->
+  <section class="section contacto">
+    <h2>Contacto Galáctico</h2>
+    <p>Correo Electrónico: contacto@tiendagalactica.com</p>
+    <p>Teléfono: +506 8888-1234</p>
+    <p>Ubicación: Planeta Tierra, Sistema Solar</p>
+    <p>Horario de atención: Lunes a Viernes de 9:00 a.m. a 6:00 p.m.</p>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>© 2025 Tienda Galáctica — Proyecto académico</p>
+  </footer>
+
+  <!-- ===== SCRIPT CARRITO ===== -->
+  <script>
+    let count = 0;
+    const countElement = document.getElementById("count");
+    if (countElement) {
+      document.querySelectorAll(".card button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          count++;
+          countElement.textContent = count;
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>

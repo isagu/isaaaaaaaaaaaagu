@@ -1,0 +1,321 @@
+:root {
+  --clr-bg: #050617;
+  --clr-surface: #10142e;
+  --clr-primary: #5dd6ff;
+  --clr-accent: #c084fc;
+  --clr-text: #e2e8f0;
+  --clr-muted: #94a3b8;
+  --radius: 0.75rem;
+  --transition: 0.3s ease;
+  --gradient: linear-gradient(120deg, #5dd6ff, #c084fc, #5dd6ff);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: radial-gradient(circle at 20% 30%, #0d1029, #050617);
+  color: var(--clr-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,15,30,0.9);
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+header h1 {
+  font-family: "Orbitron", sans-serif;
+  color: var(--clr-primary);
+  letter-spacing: 1px;
+  font-size: 1.5rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: var(--clr-text);
+  text-decoration: none;
+  transition: color .3s;
+}
+
+nav a:hover {
+  color: var(--clr-accent);
+}
+
+.btn-carrito {
+  background: var(--gradient);
+  border: none;
+  color: #000;
+  font-weight: 600;
+  padding: .5rem 1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.btn-carrito:hover {
+  transform: scale(1.05);
+}
+
+/* ===== HERO ===== */
+.hero {
+  height: 90vh;
+  background: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  animation: fadeInUp 1.5s ease forwards;
+}
+
+.hero h2 {
+  font-family: "Orbitron";
+  font-size: 3rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  margin: 1rem 0 2rem;
+  font-size: 1.2rem;
+  color: #cbd5e1;
+}
+
+.hero button {
+  padding: 1rem 2.5rem;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 1rem;
+  color: #000;
+  font-weight: 600;
+  background: var(--gradient);
+  cursor: pointer;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.hero button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #5dd6ff66;
+}
+
+/* ===== PRODUCTOS ===== */
+.section {
+  padding: 4rem 1rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section h2 {
+  font-family: "Orbitron";
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2.2rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.card img {
+  transform: scale(0.9);
+  transition: transform .3s ease;
+}
+
+.card:hover img {
+  transform: scale(1);
+}
+
+/* === CARTAS ORDENADAS HORIZONTALMENTE EN FILAS === */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.8rem; /* espacio balanceado entre cartas */
+  justify-items: center; /* centradas horizontalmente */
+}
+
+/* === CARTAS === */
+.card {
+  background: var(--clr-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px #5dd6ff33;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+.card-body h3 {
+  font-family: "Orbitron";
+  color: var(--clr-primary);
+  font-size: 1.2rem;
+  margin-bottom: .5rem;
+}
+
+.card-body p {
+  color: var(--clr-muted);
+  font-size: .95rem;
+}
+
+.card-body .precio {
+  color: var(--clr-accent);
+  font-weight: bold;
+  display: block;
+  margin-top: .5rem;
+}
+
+.card-body button {
+  margin-top: 1rem;
+  width: 100%;
+  background: var(--gradient);
+  border: none;
+  padding: .6rem;
+  border-radius: var(--radius);
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== FRASE GALÁCTICA ===== */
+.frase {
+  background: linear-gradient(90deg, #5dd6ff22, #c084fc22);
+  text-align: center;
+  padding: 3rem 1rem;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: #e0e7ff;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--clr-surface);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: .9rem;
+  color: var(--clr-muted);
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-hero {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  color: #000;
+  font-weight: 600;
+  background: var(--gradient);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-hero:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px #5dd6ff55;
+}
+
+/* ===== PANEL DEL CARRITO (añadido) ===== */
+#carrito {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100vh;
+  background: rgba(10,15,30,0.95);
+  backdrop-filter: blur(10px);
+  color: var(--clr-text);
+  padding: 1.5rem;
+  box-shadow: -2px 0 15px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transform: translateX(100%);
+  transition: transform 0.4s ease;
+  z-index: 200;
+}
+
+#carrito[aria-hidden="false"] {
+  transform: translateX(0);
+}
+
+#carrito-lista {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.carrito-botones button {
+  background: var(--gradient);
+  border: none;
+  padding: 0.6rem;
+  border-radius: var(--radius);
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.carrito-botones button:hover {
+  transform: scale(1.05);
+}
